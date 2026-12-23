@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday Twin</title>
+  <title>Happy Birthday Bestie!</title>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <!-- Confetti Library -->
@@ -717,7 +717,7 @@
       <button class="btn" id="wishButton" type="button">Rayakan!</button>
       <p class="music-status" id="musicStatus" role="status" aria-live="polite"></p>
     </section>
-    <audio id="birthdaySong" src="audio/birthday-piano.mp3" preload="auto" loop></audio>
+    <audio id="birthdaySong" src="./music.mp3" preload="auto" loop></audio>
 
     <section class="card" id="memoriesBox" role="button" tabindex="0" aria-expanded="false" aria-controls="memoriesGallery">
       <h2 id="memoriesTitle">Apa Hayo 🤔</h2>
@@ -748,7 +748,7 @@
       <div class="letter-content" id="letterContent">
         <img class="letter-image" src="img/surprise-kitten.jpg" alt="Anak kucing membawa kue ulang tahun dan buket bunga">
         <p>
-          Selamat ulang tahun twin, maaf baru ngasi hadiahnya sekarang hehe (udah telat 3 bulan jirs), 
+          Selamat ulang tahun twin, maaf baru ngucapin sekarang hehe (udah telat 3 bulan jirs), 
           semoga di umur mu saat ini kamu bisa menjadi 
           lebih baik dari tahun-tahun sebelumnya, dilancarkan segala urusannya, dan juga
           apapun yang kamu usahakan serta impian-impian mu itu semoga bisa kamu temukan jalannya. 
@@ -778,7 +778,7 @@
     const giftOverlay = document.getElementById('giftOverlay');
     const giftHint = document.getElementById('giftHint');
     const revealFlash = document.getElementById('revealFlash');
-    const birthdaySong = document.getElementById('birthdaySong');
+    const bgMusic = document.getElementById('bgMusic');
     const musicStatus = document.getElementById('musicStatus');
     const flame = document.getElementById('flame');
     const cake = document.getElementById('cake');
@@ -792,7 +792,6 @@
 
     let audioCtx = null;
     let giftStep = 0;
-    let songStarted = false;
 
     function getAudioCtx() {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -848,11 +847,9 @@
       });
     }
 
-    function startSong() {
-      if (songStarted) return;
-      songStarted = true;
-      birthdaySong.play().catch((error) => {
-        songStarted = false;
+    function startBgMusic() {
+      if (!bgMusic) return;
+      bgMusic.play().catch((error) => {
         console.error('Gagal memutar lagu ulang tahun:', error);
         musicStatus.textContent = 'Lagu tidak dapat diputar. Pastikan file audio tersedia dan coba muat ulang halaman.';
       });
@@ -884,7 +881,7 @@
         giftStep = 2;
         giftBoxBtn.classList.add('opened');
         playOpenChime();
-        startSong();
+        startBgMusic();
         document.body.classList.add('gift-opened');
         revealFlash.classList.add('active');
 
